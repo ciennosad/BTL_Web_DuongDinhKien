@@ -1,0 +1,59 @@
+[
+    {
+        "id": "0358fcdb92f0de44",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9df5b253df443d03",
+        "type": "http in",
+        "z": "0358fcdb92f0de44",
+        "name": "",
+        "url": "/api/tacke",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 160,
+        "wires": [
+            [
+                "74e6e47795fd6c8c"
+            ]
+        ]
+    },
+    {
+        "id": "74e6e47795fd6c8c",
+        "type": "function",
+        "z": "0358fcdb92f0de44",
+        "name": "Tao JSON",
+        "func": "// Tạo đối tượng JSON theo yêu cầu bài tập\nmsg.payload = {\n    \"ok\": 1,\n    \"msg\": \"thành công\",\n    \"dssv\": [\n        {\"name\": \"Cốp\", \"money\": 123},\n        {\"name\": \"David\", \"money\": 456},\n        {\"name\": \"kienday\", \"money\": 999},\n        {\"name\": \"Lan\", \"money\": 750},\n        {\"name\": \"Dương Đình Kiền\", \"money\": 673},\n        {\"name\": \"Kiền Nè\", \"money\": 990}\n    ]\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 160,
+        "wires": [
+            [
+                "eb2e234d474dbc4d"
+            ]
+        ]
+    },
+    {
+        "id": "eb2e234d474dbc4d",
+        "type": "http response",
+        "z": "0358fcdb92f0de44",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 710,
+        "y": 160,
+        "wires": []
+    }
+]
