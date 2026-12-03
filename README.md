@@ -86,13 +86,13 @@ uname -r
 Kết quả cho thấy bản phân phối Ubuntu chạy trên WSL phiên bản 2.
 ```html
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/1_ubuntu_wsl.jpg" alt="Hình 1" width="92%">
+  <img src="images/1_ubuntu_wsl.jpg" alt="Hình 1" width="92%">
   <br>
   <em>Hình 1. Danh sách bản phân phối WSL (Ubuntu, VERSION 2)</em>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-02-ubuntu-os-release.jpg" alt="Hình 2" width="92%">
+  <img src="images/b1-02-ubuntu-os-release.jpg" alt="Hình 2" width="92%">
   <br>
   <em>Hình 2. Thông tin Ubuntu 26.04.1 LTS và nhân WSL2</em>
 </p>
@@ -112,7 +112,7 @@ docker compose ls
 2.2. Kết quả kiểm tra phiên bản công cụ
 Docker Engine: Docker version 29.8.1
 Docker Compose: Docker Compose v5.5.1 (tích hợp dạng plugin, kèm Buildx)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-03-docker-info.jpg" alt="Hình 3" width="92%"><br><em>Hình 3. Kết quả lệnh docker info</em></p>
+<p align="center"><img src="images/b1-03-docker-info.jpg" alt="Hình 3" width="92%"><br><em>Hình 3. Kết quả lệnh docker info</em></p>
 ---
 <a id="b1-3"></a>
 3. Triển khai hệ thống dịch vụ Microservices và Cloudflare Tunnel
@@ -136,7 +136,7 @@ BTL_Web_DuongDinhKien/
     ├── site1/index.html       # Website 1 (gọi API bằng fetch)
     └── site2/index.html       # Website 2
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-05-cau-truc-thu-muc.jpg" alt="Hình 4" width="92%"><br><em>Hình 4. Cấu trúc dự án: thư mục nginx/conf.d và web/site1, web/site2</em></p>
+<p align="center"><img src="images/b1-05-cau-truc-thu-muc.jpg" alt="Hình 4" width="92%"><br><em>Hình 4. Cấu trúc dự án: thư mục nginx/conf.d và web/site1, web/site2</em></p>
 3.2. Cấu hình Cloudflare Tunnel và định tuyến tên miền phụ
 Sử dụng tên miền thật `web-tiet-kiem.id.vn` (đăng ký tại Mắt Bão, quản lý DNS trên Cloudflare).
 Khởi tạo Tunnel tên `bai-tap-kien` trên bảng điều khiển Cloudflare Zero Trust, lấy token cấp cho dịch vụ `cloudflared`.
@@ -145,11 +145,11 @@ i. Subdomain `site1` + Domain `web-tiet-kiem.id.vn` → Service: `http://nginx:8
 ii. Subdomain `site2` + Domain `web-tiet-kiem.id.vn` → Service: `http://nginx:80`
 Chứng chỉ SSL/TLS (HTTPS) được Cloudflare kích hoạt cho cả hai tên miền phụ.
 a) Cấu hình định tuyến tên miền phụ thứ nhất (`site1.web-tiet-kiem.id.vn` → `http://nginx:80`)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-10-cloudflare-route-site1.jpg" alt="Hình 5" width="92%"><br><em>Hình 5. Cấu hình hostname site1.web-tiet-kiem.id.vn → http://nginx:80</em></p>
+<p align="center"><img src="images/b1-10-cloudflare-route-site1.jpg" alt="Hình 5" width="92%"><br><em>Hình 5. Cấu hình hostname site1.web-tiet-kiem.id.vn → http://nginx:80</em></p>
 b) Cấu hình định tuyến tên miền phụ thứ hai (`site2.web-tiet-kiem.id.vn` → `http://nginx:80`)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-11-cloudflare-route-site2.jpg" alt="Hình 6" width="92%"><br><em>Hình 6. Cấu hình hostname site2.web-tiet-kiem.id.vn → http://nginx:80</em></p>
+<p align="center"><img src="images/b1-11-cloudflare-route-site2.jpg" alt="Hình 6" width="92%"><br><em>Hình 6. Cấu hình hostname site2.web-tiet-kiem.id.vn → http://nginx:80</em></p>
 c) Danh sách tổng hợp Routes đã kích hoạt trên Cloudflare Tunnel
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-12-cloudflare-danh-sach-route.jpg" alt="Hình 7" width="92%"><br><em>Hình 7. Tunnel bai-tap-kien có 2 Published application</em></p>
+<p align="center"><img src="images/b1-12-cloudflare-danh-sach-route.jpg" alt="Hình 7" width="92%"><br><em>Hình 7. Tunnel bai-tap-kien có 2 Published application</em></p>
 > Vì cả hai tên miền cùng trỏ về một cổng `nginx:80`, việc phân biệt website nào do **Nginx** đảm nhiệm dựa vào tên miền (Host header) của yêu cầu, xem mục 4.
 3.3. Mã nguồn tệp cấu hình `docker-compose.yml`
 Tệp `docker-compose.yml` định nghĩa đầy đủ 05 dịch vụ, cơ chế tự khởi động lại (`restart: unless-stopped`), lưu trữ bền vững bằng volume và đọc token Cloudflare từ biến môi trường:
@@ -229,14 +229,14 @@ docker ps
 docker compose ls
 ```
 Cả 5 dịch vụ `nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared` đều ở trạng thái Up.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-04-docker-compose-ps.jpg" alt="Hình 8" width="92%"><br><em>Hình 8. Phiên bản Docker, Compose và 5 container đang chạy</em></p>
+<p align="center"><img src="images/b1-04-docker-compose-ps.jpg" alt="Hình 8" width="92%"><br><em>Hình 8. Phiên bản Docker, Compose và 5 container đang chạy</em></p>
 ---
 <a id="b1-4"></a>
 4. Cấu hình Web Server (Virtual Host) và Tên miền thực tế
 Sử dụng chỉ thị `server_name` trên Nginx để nhận diện tiêu đề Host trong từng gói tin HTTP gửi tới từ Cloudflare Tunnel, từ đó phân tách độc lập lưu lượng của 02 tên miền phụ về 02 thư mục mã nguồn riêng biệt.
 4.1. Cấu hình phân luồng Virtual Host trong `nginx/conf.d/`
 Giai đoạn thử nghiệm ban đầu: cấu hình dùng tên giả lập `site1.local`, `site2.local`.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-06-nginx-conf-ban-dau.jpg" alt="Hình 9" width="92%"><br><em>Hình 9. Cấu hình Nginx ban đầu với server_name site1.local và site2.local</em></p>
+<p align="center"><img src="images/b1-06-nginx-conf-ban-dau.jpg" alt="Hình 9" width="92%"><br><em>Hình 9. Cấu hình Nginx ban đầu với server_name site1.local và site2.local</em></p>
 Giai đoạn đưa lên tên miền thật: đổi `server_name` sang tên miền thật, kiểm tra cú pháp và nạp lại cấu hình không cần khởi động lại container:
 ```bash
 grep -nE 'server_name|root|proxy_pass' nginx/conf.d/site1.conf nginx/conf.d/site2.conf
@@ -245,7 +245,7 @@ docker compose exec nginx nginx -s reload
 curl -sS -H "Host: site2.web-tiet-kiem.id.vn" http://127.0.0.1/ | head -n 15
 ```
 Kết quả: `syntax is ok`, `test is successful`, tiến trình reload chạy thành công và yêu cầu có Host `site2.web-tiet-kiem.id.vn` trả về đúng trang của Site 2.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-09-nginx-doi-server-name-reload.jpg" alt="Hình 10" width="92%"><br><em>Hình 10. Đổi server_name sang tên miền thật, nginx -t, reload và kiểm tra bằng curl</em></p>
+<p align="center"><img src="images/b1-09-nginx-doi-server-name-reload.jpg" alt="Hình 10" width="92%"><br><em>Hình 10. Đổi server_name sang tên miền thật, nginx -t, reload và kiểm tra bằng curl</em></p>
 `nginx/conf.d/site1.conf` (Site 1, có Reverse Proxy cho API, dùng ở Bài tập 2):
 ```nginx
 server {
@@ -285,17 +285,17 @@ server {
 ```
 4.2. Bổ sung thông tin sinh viên lên 2 website
 Trước khi bổ sung, hai website đã chạy được qua tên miền thật nhưng chưa hiển thị thông tin cá nhân theo quy định của bài tập lớn.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-07-site1-truoc-khi-them-thong-tin.jpg" alt="Hình 11" width="92%"><br><em>Hình 11. Site 1 trước khi bổ sung thông tin sinh viên (site1.web-tiet-kiem.id.vn)</em></p>
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-08-site2-truoc-khi-them-thong-tin.jpg" alt="Hình 12" width="92%"><br><em>Hình 12. Site 2 trước khi bổ sung thông tin sinh viên (còn hiển thị Domain: site2.local)</em></p>
+<p align="center"><img src="images/b1-07-site1-truoc-khi-them-thong-tin.jpg" alt="Hình 11" width="92%"><br><em>Hình 11. Site 1 trước khi bổ sung thông tin sinh viên (site1.web-tiet-kiem.id.vn)</em></p>
+<p align="center"><img src="images/b1-08-site2-truoc-khi-them-thong-tin.jpg" alt="Hình 12" width="92%"><br><em>Hình 12. Site 2 trước khi bổ sung thông tin sinh viên (còn hiển thị Domain: site2.local)</em></p>
 Kiểm tra bằng dòng lệnh để xác nhận hai trang chưa có Họ tên, Mã sinh viên, Lớp, Học phần:
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-14-kiem-tra-site2-thieu-thong-tin.jpg" alt="Hình 13" width="92%"><br><em>Hình 13. Dùng grep/cat kiểm tra nội dung Site 2 (chưa có thông tin sinh viên)</em></p>
+<p align="center"><img src="images/b1-14-kiem-tra-site2-thieu-thong-tin.jpg" alt="Hình 13" width="92%"><br><em>Hình 13. Dùng grep/cat kiểm tra nội dung Site 2 (chưa có thông tin sinh viên)</em></p>
 Trước khi sửa, sao lưu 2 tệp `index.html` thành `index.html.bak`:
 ```bash
 cd ~/Mon_Lap_Trinh_Web
 cp web/site1/index.html web/site1/index.html.bak
 cp web/site2/index.html web/site2/index.html.bak
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-15-kiem-tra-site1-va-sao-luu.jpg" alt="Hình 14" width="92%"><br><em>Hình 14. Kiểm tra nội dung Site 1 và sao lưu index.html trước khi chỉnh sửa</em></p>
+<p align="center"><img src="images/b1-15-kiem-tra-site1-va-sao-luu.jpg" alt="Hình 14" width="92%"><br><em>Hình 14. Kiểm tra nội dung Site 1 và sao lưu index.html trước khi chỉnh sửa</em></p>
 Mở `web/site1/index.html` bằng `nano` và chèn khối thông tin sinh viên vào đầu thẻ `<body>`:
 ```html
 <div class="student-info">
@@ -306,10 +306,10 @@ Mở `web/site1/index.html` bằng `nano` và chèn khối thông tin sinh viên
     <p>Học phần: Phát triển ứng dụng trên nền web</p>
 </div>
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-16-them-thong-tin-site1.jpg" alt="Hình 15" width="92%"><br><em>Hình 15. Chỉnh sửa web/site1/index.html: thêm khối THÔNG TIN SINH VIÊN</em></p>
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-17-kiem-tra-lai-site1.jpg" alt="Hình 16" width="92%"><br><em>Hình 16. Kiểm tra lại nội dung Site 1 sau khi chỉnh sửa</em></p>
+<p align="center"><img src="images/b1-16-them-thong-tin-site1.jpg" alt="Hình 15" width="92%"><br><em>Hình 15. Chỉnh sửa web/site1/index.html: thêm khối THÔNG TIN SINH VIÊN</em></p>
+<p align="center"><img src="images/b1-17-kiem-tra-lai-site1.jpg" alt="Hình 16" width="92%"><br><em>Hình 16. Kiểm tra lại nội dung Site 1 sau khi chỉnh sửa</em></p>
 Thực hiện tương tự với Site 2, đồng thời sửa dòng `Domain: site2.local` thành tên miền thật `site2.web-tiet-kiem.id.vn`:
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-18-them-thong-tin-site2.jpg" alt="Hình 17" width="92%"><br><em>Hình 17. Chỉnh sửa web/site2/index.html: thêm thông tin sinh viên</em></p>
+<p align="center"><img src="images/b1-18-them-thong-tin-site2.jpg" alt="Hình 17" width="92%"><br><em>Hình 17. Chỉnh sửa web/site2/index.html: thêm thông tin sinh viên</em></p>
 Mã nguồn đầy đủ của Site 2 (`web/site2/index.html`):
 ```html
 <!DOCTYPE html>
@@ -347,7 +347,7 @@ for url in https://site1.web-tiet-kiem.id.vn/ https://site2.web-tiet-kiem.id.vn/
   curl -sS "$url" | grep -E "Dương Đình Kiền|K235480106109|K59KTP.K01|Phát triển ứng dụng trên nền web"
 done
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-19-curl-kiem-tra-ca-hai-site.jpg" alt="Hình 18" width="92%"><br><em>Hình 18. curl kiểm tra thông tin sinh viên trên cả 2 website qua tên miền thật</em></p>
+<p align="center"><img src="images/b1-19-curl-kiem-tra-ca-hai-site.jpg" alt="Hình 18" width="92%"><br><em>Hình 18. curl kiểm tra thông tin sinh viên trên cả 2 website qua tên miền thật</em></p>
 4.3. Kiểm thử truy cập thực tế qua 02 tên miền công khai
 Kiểm tra phản hồi HTTP của hai website qua Internet:
 ```bash
@@ -355,11 +355,11 @@ curl -sS -L -o /tmp/site1.html -w "Site 1: HTTP %{http_code}\n" https://site1.we
 curl -sS -L -o /tmp/site2.html -w "Site 2: HTTP %{http_code}\n" https://site2.web-tiet-kiem.id.vn/
 ```
 Cả hai trả về HTTP 200.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-13-curl-http200-hai-site.jpg" alt="Hình 19" width="92%"><br><em>Hình 19. Hai website phản hồi HTTP 200 qua tên miền thật (kèm kiểm tra API và mã fetch)</em></p>
+<p align="center"><img src="images/b1-13-curl-http200-hai-site.jpg" alt="Hình 19" width="92%"><br><em>Hình 19. Hai website phản hồi HTTP 200 qua tên miền thật (kèm kiểm tra API và mã fetch)</em></p>
 a) Truy cập Website 1 (`https://site1.web-tiet-kiem.id.vn`)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-20-ket-qua-site1.jpg" alt="Hình 20" width="92%"><br><em>Hình 20. Website 1 hoàn chỉnh: có thông tin sinh viên và danh sách tải từ API</em></p>
+<p align="center"><img src="images/b1-20-ket-qua-site1.jpg" alt="Hình 20" width="92%"><br><em>Hình 20. Website 1 hoàn chỉnh: có thông tin sinh viên và danh sách tải từ API</em></p>
 b) Truy cập Website 2 (`https://site2.web-tiet-kiem.id.vn`)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-21-ket-qua-site2.jpg" alt="Hình 21" width="92%"><br><em>Hình 21. Website 2 hoàn chỉnh: có thông tin sinh viên, hiển thị tên miền thật</em></p>
+<p align="center"><img src="images/b1-21-ket-qua-site2.jpg" alt="Hình 21" width="92%"><br><em>Hình 21. Website 2 hoàn chỉnh: có thông tin sinh viên, hiển thị tên miền thật</em></p>
 ---
 <a id="b1-5"></a>
 5. Tổng kết và bài học kinh nghiệm (Bài tập 1)
@@ -390,7 +390,7 @@ Truy cập giao diện Node-RED tại `http://localhost:1880`, tạo flow gồm 
 `http in`: Method `GET`, URL `/api/tacke`, lắng nghe yêu cầu từ client.
 `function` (tên Tao JSON): Tạo đối tượng JSON phản hồi.
 `http response`: Trả kết quả về cho client.
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b2-01-flow-node-red.jpg" alt="Hình 22" width="92%"><br><em>Hình 22. Sơ đồ flow Node-RED: [get] /api/tacke → Tao JSON → http response</em></p>
+<p align="center"><img src="images/b2-01-flow-node-red.jpg" alt="Hình 22" width="92%"><br><em>Hình 22. Sơ đồ flow Node-RED: [get] /api/tacke → Tao JSON → http response</em></p>
 1.3. Chi tiết cấu hình từng Node
 a) Mã nguồn trong node `function` (tab On Message)
 ```javascript
@@ -410,7 +410,7 @@ msg.payload = {
 
 return msg;
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b2-02-function-node.jpg" alt="Hình 23" width="92%"><br><em>Hình 23. Cấu hình node function Tao JSON</em></p>
+<p align="center"><img src="images/b2-02-function-node.jpg" alt="Hình 23" width="92%"><br><em>Hình 23. Cấu hình node function Tao JSON</em></p>
 Node-RED tự đặt `Content-Type: application/json` khi `msg.payload` là một đối tượng.
 ---
 <a id="b2-2"></a>
@@ -447,12 +447,12 @@ server {
 Sau khi cấu hình, kiểm tra cú pháp và nạp lại Nginx (xem Hình 10).
 2.3. Kiểm thử phản hồi JSON trực tiếp từ Endpoint API công khai
 Truy cập trực tiếp địa chỉ `https://site1.web-tiet-kiem.id.vn/api/tacke` trên trình duyệt để xác nhận luồng định tuyến hoạt động chính xác:
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b2-03-api-tren-trinh-duyet.jpg" alt="Hình 24" width="92%"><br><em>Hình 24. Gọi API qua trình duyệt: https://site1.web-tiet-kiem.id.vn/api/tacke</em></p>
+<p align="center"><img src="images/b2-03-api-tren-trinh-duyet.jpg" alt="Hình 24" width="92%"><br><em>Hình 24. Gọi API qua trình duyệt: https://site1.web-tiet-kiem.id.vn/api/tacke</em></p>
 Hoặc kiểm tra nhanh bằng `curl`:
 ```bash
 curl -sS https://site1.web-tiet-kiem.id.vn/api/tacke
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b2-04-api-ket-qua-json.jpg" alt="Hình 25" width="92%"><br><em>Hình 25. Kết quả JSON của API (thấy rõ URL và giờ hệ thống)</em></p>
+<p align="center"><img src="images/b2-04-api-ket-qua-json.jpg" alt="Hình 25" width="92%"><br><em>Hình 25. Kết quả JSON của API (thấy rõ URL và giờ hệ thống)</em></p>
 Nội dung JSON trả về:
 ```json
 {
@@ -530,7 +530,7 @@ Xử lý ngoại lệ: Nếu `ok` khác 1 hoặc xảy ra lỗi mạng, hiển t
     }
 </script>
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b2-05-code-fetch-js.jpg" alt="Hình 26" width="92%"><br><em>Hình 26. Mã JavaScript fetch('/api/tacke') trong web/site1/index.html (VS Code)</em></p>
+<p align="center"><img src="images/b2-05-code-fetch-js.jpg" alt="Hình 26" width="92%"><br><em>Hình 26. Mã JavaScript fetch('/api/tacke') trong web/site1/index.html (VS Code)</em></p>
 ---
 <a id="b2-4"></a>
 4. Kịch bản và kết quả kiểm thử vận hành thực tế
@@ -543,7 +543,7 @@ TC04	Kiểm tra Virtual Host theo tên miền	Truy cập lần lượt `site1.�
 TC05	Kiểm tra bảo mật giao thức & Same-Origin	Quan sát biểu tượng khóa HTTPS và Console trình duyệt (F12)	Không phát sinh cảnh báo CORS hay Mixed Content, toàn bộ luồng truyền tải được mã hóa TLS	Đạt (Pass)
 4.2. Ảnh chụp minh chứng kết quả vận hành trên trình duyệt
 Trạng thái sau khi nhấn nút “Tải danh sách sinh viên” (`https://site1.web-tiet-kiem.id.vn`)
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-20-ket-qua-site1.jpg" alt="Hình 27" width="92%"><br><em>Hình 27. Giao diện Website 1 sau khi gọi API thành công: 6 sinh viên, thông báo “thành công”</em></p>
+<p align="center"><img src="images/b1-20-ket-qua-site1.jpg" alt="Hình 27" width="92%"><br><em>Hình 27. Giao diện Website 1 sau khi gọi API thành công: 6 sinh viên, thông báo “thành công”</em></p>
 Kiểm tra mã nguồn gọi API và phản hồi API trên dòng lệnh (xem lại Hình 19): `grep` xác nhận các dòng `fetch('/api/tacke')` và `data.dssv`, `curl` trả về đúng JSON.
 ---
 <a id="b2-5"></a>
