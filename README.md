@@ -21,7 +21,7 @@
 | Lớp | K59KTP.K01 |
 | Tên học phần | Phát triển ứng dụng trên nền web |
 | Tên thư mục gốc dự án | `BTL_Web_DuongDinhKien` |
-| Kho lưu trữ GitHub (Public) | https://github.com/TEN-TAI-KHOAN/BTL_Web_DuongDinhKien |
+| Kho lưu trữ GitHub (Public) | https://github.com/ciennosad/BTL_Web_DuongDinhKien |
 | Tên miền Website 1 (Thực tế) | https://site1.web-tiet-kiem.id.vn/ |
 | Tên miền Website 2 (Thực tế) | https://site2.web-tiet-kiem.id.vn/ |
 | Endpoint RESTful API (Thực tế) | https://site1.web-tiet-kiem.id.vn/api/tacke |
@@ -119,9 +119,19 @@ uname -r
 
 Kết quả cho thấy bản phân phối **Ubuntu** chạy trên **WSL phiên bản 2**.
 
-<p align="center"><img src="images/b1-01-wsl-danh-sach.jpg" alt="Hình 1" width="92%"><br><em>Hình 1. Danh sách bản phân phối WSL (Ubuntu, VERSION 2)</em></p>
+```html
+<p align="center">
+  <img src="images/1_ubuntu_wsl.jpg" alt="Hình 1" width="92%">
+  <br>
+  <em>Hình 1. Danh sách bản phân phối WSL (Ubuntu, VERSION 2)</em>
+</p>
 
-<p align="center"><img src="images/b1-02-ubuntu-os-release.jpg" alt="Hình 2" width="92%"><br><em>Hình 2. Thông tin Ubuntu 26.04.1 LTS và nhân WSL2</em></p>
+<p align="center">
+  <img src="images/b1-02-ubuntu-os-release.jpg" alt="Hình 2" width="92%">
+  <br>
+  <em>Hình 2. Thông tin Ubuntu 26.04.1 LTS và nhân WSL2</em>
+</p>
+```
 
 ---
 
