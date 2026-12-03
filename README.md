@@ -117,7 +117,7 @@
 ### Mở Ubuntu chạy lệnh
 
 ```bash
-cd ~/Mon_Lap_Trinh_Web
+cd ~/BTL_Web_DuongDinhKien
 sudo docker compose ps
 ```
 
