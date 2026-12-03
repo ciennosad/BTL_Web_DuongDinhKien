@@ -125,6 +125,12 @@ Kết quả cho thấy bản phân phối **Ubuntu** chạy trên **WSL phiên b
   <em>Hình 1. Danh sách bản phân phối WSL (Ubuntu, VERSION 2)</em>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/b1-02-ubuntu-os-release.jpg" alt="Hình 2" width="92%">
+  <br>
+  <em>Hình 2. Thông tin Ubuntu 26.04.1 LTS và nhân WSL2</em>
+</p>
+
 
 ---
 
@@ -597,7 +603,7 @@ Hoặc kiểm tra nhanh bằng `curl`:
 curl -sS https://site1.web-tiet-kiem.id.vn/api/tacke
 ```
 
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/14._cau_hinh_ftech_API.jpg" alt="Hình 25" width="92%"><br><em>Hình 25. Kết quả JSON của API (thấy rõ URL và giờ hệ thống)</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/14_cau_hinh_ftech_API.jpg" alt="Hình 25" width="92%"><br><em>Hình 25. Kết quả JSON của API (thấy rõ URL và giờ hệ thống)</em></p>
 
 Nội dung JSON trả về:
 
