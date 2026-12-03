@@ -296,7 +296,7 @@ docker compose ls
 
 Cả 5 dịch vụ `nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared` đều ở trạng thái **Up**.
 
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/3_kiem_tra_docker_compse.jpg" alt="Hình 8" width="92%"><br><em>Hình 8. Phiên bản Docker, Compose và 5 container đang chạy</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/3_kiem_tra_docker_compose.jpg" alt="Hình 8" width="92%"><br><em>Hình 8. Phiên bản Docker, Compose và 5 container đang chạy</em></p>
 
 ---
 
@@ -406,7 +406,7 @@ Mở `web/site1/index.html` bằng `nano` và chèn khối thông tin sinh viên
 
 Thực hiện tương tự với Site 2, đồng thời sửa dòng `Domain: site2.local` thành tên miền thật `site2.web-tiet-kiem.id.vn`:
 
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/19_Cau_Hinh_thong_tin_ ca_nhan_site2.jpg" alt="Hình 17" width="92%"><br><em>Hình 17. Chỉnh sửa web/site2/index.html: thêm thông tin sinh viên</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/19_Cau_Hinh_thong_tin_ca_nhan_site2.jpg" alt="Hình 17" width="92%"><br><em>Hình 17. Chỉnh sửa web/site2/index.html: thêm thông tin sinh viên</em></p>
 
 Mã nguồn đầy đủ của Site 2 (`web/site2/index.html`):
 
@@ -462,7 +462,7 @@ curl -sS -L -o /tmp/site2.html -w "Site 2: HTTP %{http_code}\n" https://site2.we
 
 Cả hai trả về **HTTP 200**.
 
-<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/13_Cau_hinh_server_site1,2.jpg" alt="Hình 19" width="92%"><br><em>Hình 19. Hai website phản hồi HTTP 200 qua tên miền thật (kèm kiểm tra API và mã fetch)</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ciennosad/BTL_Web_DuongDinhKien/main/images/13_Cau_hinh_server_site1_2.jpg" alt="Hình 19" width="92%"><br><em>Hình 19. Hai website phản hồi HTTP 200 qua tên miền thật (kèm kiểm tra API và mã fetch)</em></p>
 
 **a) Truy cập Website 1 (`https://site1.web-tiet-kiem.id.vn`)**
 
