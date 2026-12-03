@@ -163,7 +163,7 @@ http://localhost:1880/api/tacke
 ## CẤU TRÚC THƯ MỤC
 
 ```text
-Mon_Lap_Trinh_Web/
+BTL_Web_DuongDinhKien/
 ├── docker-compose.yml – File cấu hình Docker.
 ├── nginx/
 │   └── conf.d/
