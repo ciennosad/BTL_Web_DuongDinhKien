@@ -4,7 +4,7 @@
 
 <br>
 
-<h1 align="center">BÁO CÁO BÀI TẬP LỚN</h1>
+<h1 align="center">BÀI TẬP LỚN</h1>
 
 <h2 align="center">HỌC PHẦN: PHÁT TRIỂN ỨNG DỤNG TRÊN NỀN WEB</h2>
 
