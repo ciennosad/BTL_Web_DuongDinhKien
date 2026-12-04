@@ -30,6 +30,18 @@
 
 ---
 
+
+
+
+
+
+
+
+
+
+
+
+
 ## MỤC LỤC BÁO CÁO
 
 - [Tổng quan kiến trúc hệ thống Microservices](#tong-quan)
